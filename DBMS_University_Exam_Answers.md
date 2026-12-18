@@ -27,7 +27,10 @@
 3. **Relationship:** An association between two or more entities. Example: a Student **enrols in** a Course.
 
 **Mini ER diagram:**
-![SECB Q1 Diagram - Define entity, attribute and relationship in the ER model.](images/diagram_01_secB_q1.png)
+
+<p align="center">
+  <img src="images/diagram_01_secB_q1.png" alt="SECB Q1 Diagram - Define entity, attribute and relationship in the ER model." width="220" />
+</p>
 
 **Common ER notations:** Entity = rectangle; attribute = oval; relationship = diamond; key attribute = underlined attribute; weak entity = double rectangle.
 
@@ -652,7 +655,9 @@ PostgreSQL detects deadlocks and aborts one transaction involved in the deadlock
 
 ### Hospital Management System ER diagram
 
-![SECC Q1 Diagram - Explain the components of the ER model with notations. Draw an ER diagram for a Hospital Management System.](images/diagram_02_secC_q1.png)
+<p align="center">
+  <img src="images/diagram_02_secC_q1.png" alt="SECC Q1 Diagram - Explain the components of the ER model with notations. Draw an ER diagram for a Hospital Management System." width="563" />
+</p>
 
 **Relationship explanation:**
 - One Patient can book many Appointments; each Appointment is for one Patient.
@@ -875,7 +880,10 @@ For every non-trivial FD `X → Y`, `X` must be a super key. The relations in th
 - Enrollment: `(student_id, course_id)` is the key.
 
 **Decomposition summary:**
-![SECC Q4 Diagram - Explain 1NF, 2NF, 3NF and BCNF with a suitable example and decomposition.](images/diagram_03_secC_q4.png)
+
+<p align="center">
+  <img src="images/diagram_03_secC_q4.png" alt="SECC Q4 Diagram - Explain 1NF, 2NF, 3NF and BCNF with a suitable example and decomposition." width="504" />
+</p>
 
 **Benefits:** Less duplication, fewer anomalies, and clearer integrity rules. Decomposition should also be checked for lossless join and dependency preservation.
 
@@ -958,7 +966,10 @@ In a real application, validate that the account exists and that A has sufficien
 4. **Durability:** After COMMIT reports success, the committed transfer survives a crash according to the database's durability configuration.
 
 **Transaction flow:**
-![SECC Q6 Diagram - Explain ACID properties with a bank money-transfer example.](images/diagram_04_secC_q6.png)
+
+<p align="center">
+  <img src="images/diagram_04_secC_q6.png" alt="SECC Q6 Diagram - Explain ACID properties with a bank money-transfer example." width="284" />
+</p>
 
 **Conclusion:** Atomicity protects the transfer as one unit, consistency preserves rules, isolation protects concurrent work, and durability preserves committed results.
 
@@ -969,7 +980,10 @@ In a real application, validate that the account exists and that A has sufficien
 **Answer:** A transaction passes through states from execution to successful completion or rollback.
 
 ### Transaction state diagram
-![SECC Q7 Diagram - Explain transaction states with a state diagram. Describe lost update, dirty read, non-repeatable read and phantom read.](images/diagram_05_secC_q7.png)
+
+<p align="center">
+  <img src="images/diagram_05_secC_q7.png" alt="SECC Q7 Diagram - Explain transaction states with a state diagram. Describe lost update, dirty read, non-repeatable read and phantom read." width="376" />
+</p>
 
 **State explanation:**
 - Active: statements are executing.
@@ -1068,7 +1082,10 @@ FOR VALUES WITH (MODULUS 2, REMAINDER 1);
 ```
 
 ### Partition map
-![SECC Q8 Diagram - Explain partitioning types and PostgreSQL declarative partitioning.](images/diagram_06_secC_q8.png)
+
+<p align="center">
+  <img src="images/diagram_06_secC_q8.png" alt="SECC Q8 Diagram - Explain partitioning types and PostgreSQL declarative partitioning." width="720" />
+</p>
 
 **Advantages:** Easier management of large tables, partition pruning for relevant queries, and simpler archival or removal of old data. **Limitations:** Partition design adds administration complexity; queries that do not use the partition key may need to scan many partitions.
 
@@ -1170,7 +1187,10 @@ USING GIN (product_name gin_trgm_ops);
 5. **Observability and deployment infrastructure:** Centralized logs, metrics, tracing, configuration and automated deployment support operations.
 
 ### Architecture diagram
-![SECC Q10 Diagram - Explain microservices architecture and components. Compare with monolithic architecture.](images/diagram_07_secC_q10.png)
+
+<p align="center">
+  <img src="images/diagram_07_secC_q10.png" alt="SECC Q10 Diagram - Explain microservices architecture and components. Compare with monolithic architecture." width="720" />
+</p>
 
 ### Monolithic vs Microservices
 
@@ -1231,7 +1251,10 @@ CREATE TABLE Enrollment (
 ```
 
 ### Relationship diagram
-![SECC Q11 Diagram - Explain super, candidate, primary, alternate, composite and foreign keys using Student–Course.](images/diagram_08_secC_q11.png)
+
+<p align="center">
+  <img src="images/diagram_08_secC_q11.png" alt="SECC Q11 Diagram - Explain super, candidate, primary, alternate, composite and foreign keys using Student–Course." width="456" />
+</p>
 
 Student and Course have an M:N relationship, resolved by the Enrollment associative table. The selected composite key prevents duplicate enrollment for the same student, course and semester.
 
@@ -1242,7 +1265,10 @@ Student and Course have an M:N relationship, resolved by the Enrollment associat
 **Answer:** A Library Management System stores books, physical copies, members and loans. A BookCopy can be modelled as a **weak entity** because its copy number is unique only within its owning Book. Member and BookCopy have a many-to-many lending relationship over time, resolved through Loan.
 
 ### ER diagram
-![SECC Q12 Diagram - Draw an ER diagram for a Library Management System including a weak entity and an M:N relationship. Convert it into relational tables.](images/diagram_09_secC_q12.png)
+
+<p align="center">
+  <img src="images/diagram_09_secC_q12.png" alt="SECC Q12 Diagram - Draw an ER diagram for a Library Management System including a weak entity and an M:N relationship. Convert it into relational tables." width="346" />
+</p>
 
 **Weak entity:** `BOOK_COPY` is identified by the owner's key `isbn` plus its partial key `copy_no`. Its full key is `(isbn, copy_no)`.
 
@@ -1329,7 +1355,10 @@ R4(A, D)       candidate-key relation to ensure a key is represented
 These relations are in BCNF under the projected dependencies shown, and therefore also satisfy 3NF. The key relation R4 ensures the decomposition contains a candidate key of the original relation; the FD relations preserve the stated dependencies.
 
 **Decomposition diagram:**
-![SECC Q13 Diagram - For R(A, B, C, D, E), find the candidate key, highest normal form and decompose up to 3NF.](images/diagram_10_secC_q13.png)
+
+<p align="center">
+  <img src="images/diagram_10_secC_q13.png" alt="SECC Q13 Diagram - For R(A, B, C, D, E), find the candidate key, highest normal form and decompose up to 3NF." width="720" />
+</p>
 
 **Conclusion:** Candidate key is AD; highest normal form of the original relation is 1NF; the listed decomposition removes the partial/transitive dependencies while preserving the stated FDs and supporting lossless reconstruction through the key relation.
 
@@ -1354,7 +1383,9 @@ R2(DeptID, DeptName)
 ```
 The common attribute is `DeptID`. Since `DeptID → DeptName`, the common attribute determines all attributes of R2. Therefore, this binary decomposition is lossless under the given FD.
 
-![SECC Q14 Diagram - Explain lossless-join and dependency-preserving decomposition with examples.](images/diagram_11_secC_q14.png)
+<p align="center">
+  <img src="images/diagram_11_secC_q14.png" alt="SECC Q14 Diagram - Explain lossless-join and dependency-preserving decomposition with examples." width="720" />
+</p>
 
 ### 2. Dependency preservation
 A decomposition is dependency preserving if original functional dependencies can be checked on the decomposed relations without joining them.
@@ -1398,7 +1429,10 @@ Therefore, both dependencies are preserved.
 6. **Result delivery:** The DBMS returns rows or a command status to the client.
 
 ### Query processing diagram
-![SECC Q15 Diagram - Explain query processing steps with a neat diagram.](images/diagram_12_secC_q15.png)
+
+<p align="center">
+  <img src="images/diagram_12_secC_q15.png" alt="SECC Q15 Diagram - Explain query processing steps with a neat diagram." width="220" />
+</p>
 
 ### Example
 ```sql
@@ -1478,7 +1512,9 @@ WHERE s.student_id IS NULL;
 ### How an index works
 A B-tree index stores ordered key values with references to table rows. When a query filters on an indexed column, the database can navigate the index to find qualifying rows.
 
-![SECC Q17 Diagram - Explain indexing in DBMS. Compare B-tree and hash indexes, and state when an index should not be used.](images/diagram_13_secC_q17.png)
+<p align="center">
+  <img src="images/diagram_13_secC_q17.png" alt="SECC Q17 Diagram - Explain indexing in DBMS. Compare B-tree and hash indexes, and state when an index should not be used." width="720" />
+</p>
 
 ### B-tree vs Hash index
 
@@ -1545,7 +1581,9 @@ LOCK-X(A) → READ(A) → WRITE(A) → LOCK-X(B) → WRITE(B)
 ### Deadlock
 A deadlock occurs when transactions wait in a cycle.
 
-![SECC Q18 Diagram - Explain lock-based concurrency control, 2PL and Strict 2PL. How are deadlocks detected and prevented?](images/diagram_14_secC_q18.png)
+<p align="center">
+  <img src="images/diagram_14_secC_q18.png" alt="SECC Q18 Diagram - Explain lock-based concurrency control, 2PL and Strict 2PL. How are deadlocks detected and prevented?" width="720" />
+</p>
 
 **Detection:** Build a wait-for graph. A cycle indicates a deadlock. The DBMS selects a victim transaction and rolls it back to break the cycle. PostgreSQL performs deadlock detection and aborts one participant.
 
@@ -1587,7 +1625,9 @@ A deadlock occurs when transactions wait in a cycle.
 4. Clients reconnect to the new active endpoint.
 5. The failed node is repaired and may later rejoin as a standby.
 
-![SECC Q19 Diagram - Explain database clustering. Compare active-active and active-passive clusters, and describe failover.](images/diagram_15_secC_q19.png)
+<p align="center">
+  <img src="images/diagram_15_secC_q19.png" alt="SECC Q19 Diagram - Explain database clustering. Compare active-active and active-passive clusters, and describe failover." width="424" />
+</p>
 
 **Real-world example:** A banking application can keep a standby database synchronized with its primary. If the primary server fails, orchestration promotes the standby and directs application connections to it. Replication lag and split-brain protection must be considered.
 
@@ -1635,7 +1675,10 @@ customer_id 1003 → Shard B
 | Directory | Lookup table | Flexible mapping | Directory maintenance and availability |
 
 ### Sharding diagram
-![SECC Q20 Diagram - Explain sharding strategies (range, hash and directory-based) with advantages and challenges.](images/diagram_16_secC_q20.png)
+
+<p align="center">
+  <img src="images/diagram_16_secC_q20.png" alt="SECC Q20 Diagram - Explain sharding strategies (range, hash and directory-based) with advantages and challenges." width="552" />
+</p>
 
 **Important design considerations:** Choose a high-cardinality shard key, keep commonly joined data near each other when possible, plan resharding, replicate where needed, and consider cross-shard transactions and queries.
 
@@ -1794,7 +1837,10 @@ Higher isolation / stronger serial behavior
 4. **Cluster manager/health monitoring:** Monitors node health, coordinates promotion and helps avoid conflicting primaries (split brain).
 
 ### Working diagram
-![SECC Q24 Diagram - Explain database clustering and its working with a real-world example. Describe replication, load balancing and failover.](images/diagram_17_secC_q24.png)
+
+<p align="center">
+  <img src="images/diagram_17_secC_q24.png" alt="SECC Q24 Diagram - Explain database clustering and its working with a real-world example. Describe replication, load balancing and failover." width="399" />
+</p>
 
 ### Real-world example
 An online shopping company receives product searches and orders. Writes are sent to the primary database; selected read queries may go to replicas. The primary continuously replicates changes. If the primary fails, a healthy replica may be promoted and the application reconnects to it.
@@ -1854,7 +1900,10 @@ WHERE salary > dept_avg;
 ```
 
 **Flow:**
-![SECC Q25 Diagram - Write department average and above-department-average queries. Explain correlated subquery.](images/diagram_18_secC_q25.png)
+
+<p align="center">
+  <img src="images/diagram_18_secC_q25.png" alt="SECC Q25 Diagram - Write department average and above-department-average queries. Explain correlated subquery." width="293" />
+</p>
 
 ---
 
@@ -1886,7 +1935,9 @@ Suppose two transactions access a bank account balance:
 - T3 wants to update the balance and requests an X lock. It must wait until conflicting shared locks are released.
 - Once T3 obtains the X lock, other transactions cannot obtain S or X locks on that data item until T3 releases it.
 
-![SECC Q26 Diagram - What is concurrency control? Explain shared and exclusive locks with examples and how locking maintains consistency.](images/diagram_19_secC_q26.png)
+<p align="center">
+  <img src="images/diagram_19_secC_q26.png" alt="SECC Q26 Diagram - What is concurrency control? Explain shared and exclusive locks with examples and how locking maintains consistency." width="693" />
+</p>
 
 ### How locking maintains consistency
 1. Prevents conflicting reads and writes from interfering.
