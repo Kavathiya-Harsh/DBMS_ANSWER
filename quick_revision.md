@@ -18,21 +18,22 @@
 
 ## Q3. Differentiate between DELETE, TRUNCATE and DROP.
 
-  -----------------------------------------------------------------------
-  DELETE                  TRUNCATE                DROP
-  ----------------------- ----------------------- -----------------------
-  Deletes selected rows   Deletes all rows from a Deletes the complete
-  or all rows.            table.                  table.
+| Basis | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| Meaning | Removes selected rows or all rows. | Removes all rows from a table. | Removes the complete table. |
+| WHERE clause | Can use `WHERE` to select rows. | Cannot use `WHERE`. | Cannot use `WHERE`. |
+| Table structure | Remains in the database. | Remains in the database. | Is removed from the database. |
+| Command type | DML | DDL (in PostgreSQL) | DDL |
+| Use | Remove specific records. | Empty a table quickly. | Remove a table permanently. |
 
-  Supports `WHERE`.       Does not support        `WHERE` is not used.
-                          `WHERE`.                
+**Example:**
+```sql
+DELETE FROM Student WHERE id = 5;
+TRUNCATE TABLE Student;
+DROP TABLE Student;
+```
 
-  Table structure         Table structure         Table structure is also
-  remains.                remains.                removed.
-
-  DML command.            Commonly treated as     DDL command.
-                          DDL.                    
-  -----------------------------------------------------------------------
+**Remember:** DELETE removes rows, TRUNCATE empties the table, and DROP removes the table itself.
 
 **Example:**
 
@@ -47,20 +48,25 @@ removes the table itself.
 
 ## Q4. Differentiate between WHERE and HAVING.
 
-1.  **WHERE** filters rows before grouping.
-2.  **HAVING** filters groups after `GROUP BY`.
-3.  `HAVING` is commonly used with functions such as `COUNT()` and
-    `AVG()`.
+| Basis | WHERE | HAVING |
+|---|---|---|
+| Purpose | Filters individual rows. | Filters groups of rows. |
+| Used with | Used before `GROUP BY`. | Usually used after `GROUP BY`. |
+| Aggregate functions | Normally cannot use aggregate functions directly. | Can use aggregate functions such as `COUNT()` and `AVG()`. |
+| When applied | Filters rows before grouping. | Filters groups after grouping. |
+| Example | `WHERE salary > 20000` | `HAVING AVG(salary) > 30000` |
 
-**Remember:** WHERE = filter rows; HAVING = filter groups.
+**Remember:** WHERE filters rows; HAVING filters groups.
 
 ## Q5. Differentiate between INNER JOIN and LEFT JOIN.
 
--   **INNER JOIN:** Shows only records that match in both tables.
--   **LEFT JOIN:** Shows all records from the left table and matching
-    records from the right table.
--   If there is no match in a LEFT JOIN, the right-table values show
-    `NULL`.
+| Basis | INNER JOIN | LEFT JOIN |
+|---|---|---|
+| Result | Returns only matching rows from both tables. | Returns every row from the left table and matching rows from the right table. |
+| Unmatched rows | Does not show unmatched rows. | Keeps unmatched left-table rows. |
+| NULL values | Does not add NULL values for unmatched rows. | Shows `NULL` in right-table columns when no match exists. |
+| Number of rows | May return fewer rows. | Returns at least all rows from the left table (before any extra filtering). |
+| Use | When only matching data is needed. | When all left-table records are needed. |
 
 **Remember:** INNER = matching rows only; LEFT = all left-table rows.
 
@@ -107,18 +113,13 @@ and added to another. Both steps must happen, or neither happens.
 An **index** helps the database find records faster without checking
 every row.
 
-  -----------------------------------------------------------------------
-  Clustered Index                     Non-Clustered Index
-  ----------------------------------- -----------------------------------
-  Data is stored in the order of the  Index is stored separately from the
-  index (depending on the DBMS).      table data.
+| Basis | Clustered Index | Non-Clustered Index |
+|---|---|---|
+| Storage | The table data is organized according to the index order. | The index is stored separately from the table data and points to the rows. |
+| Number | Usually, a table can have only one clustered data order. | A table can have multiple non-clustered indexes. |
+| Searching | Often useful for range searches. | Useful for searching by different columns. |
+| Extra storage | Does not need a separate row-location structure in the same way as a non-clustered index. | Needs extra storage for the index. |
 
-  Usually, only one clustered order   Multiple non-clustered indexes can
-  is possible per table.              be created.
-
-  Useful for searching a range of     Useful for searching using
-  values.                             different columns.
-  -----------------------------------------------------------------------
 
 **PostgreSQL note:** PostgreSQL's `CLUSTER` command rearranges a table
 using an index once. It does not automatically keep the table in that
@@ -176,24 +177,15 @@ server. If the main server fails, the standby can take over.
 
 ## Q15. Differentiate between partitioning and sharding.
 
-  -----------------------------------------------------------------------
-  Partitioning                        Sharding
-  ----------------------------------- -----------------------------------
-  Divides a table into smaller parts. Divides data across different
-                                      database servers.
+| Basis | Partitioning | Sharding |
+|---|---|---|
+| Meaning | Divides a large table into smaller parts. | Divides data and distributes it across multiple database servers. |
+| Location | Partitions may be stored on the same server. | Shards are commonly stored on different servers. |
+| Main purpose | Makes large tables easier to manage and can improve query performance. | Helps a system handle more data and users by using multiple servers. |
+| Distribution | Data is divided inside a database system. | Data is distributed across separate database servers. |
+| Example | Divide orders by year: 2024, 2025 and 2026. | Store customers A–F on one server and G–L on another. |
 
-  Parts may stay on one server.       Shards are commonly stored on
-                                      different servers.
-
-  Helps manage data and improve query Helps handle more data and users by
-  performance.                        using multiple servers.
-
-  Example: Orders divided by year.    Example: Customers A--F on one
-                                      server and G--L on another.
-  -----------------------------------------------------------------------
-
-**Remember:** Partitioning = splitting a table; sharding = spreading
-data across servers.
+**Remember:** Partitioning = splitting a table; sharding = spreading data across servers.
 
 ## Q16. What is a shard key? Why is its choice important?
 
@@ -231,20 +223,14 @@ functions. 4. Allows multiple users to work with data safely.
 
 ## Q20. Differentiate between JSON and JSONB in PostgreSQL.
 
-  -----------------------------------------------------------------------
-  JSON                                JSONB
-  ----------------------------------- -----------------------------------
-  Stores JSON as text.                Stores JSON in a binary format.
+| Basis | JSON | JSONB |
+|---|---|---|
+| Storage | Stores JSON data as text. | Stores JSON data in a decomposed binary format. |
+| Spaces and key order | Preserves spaces and the original key order. | Does not preserve spaces or the original key order. |
+| Insertion | Usually faster to insert because the input text is stored. | May take longer to insert because the data is converted. |
+| Searching | Searching can be slower. | Usually faster for searching and supports indexing. |
+| Best use | Useful when the original JSON text format must be preserved. | Useful when JSON data is searched or processed frequently. |
 
-  Keeps spaces and the original key   Does not keep spaces or the
-  order.                              original key order.
-
-  Input is usually faster.            Input may take more time because
-                                      data is converted.
-
-  Searching may be slower.            Searching is often faster and
-                                      supports indexing.
-  -----------------------------------------------------------------------
 
 ``` sql
 CREATE TABLE products (
@@ -276,50 +262,39 @@ collect responses from different services.
 
 **Flow:** Client → API Gateway → Required Microservice → Response.
 
-## Q25. Give two differences between monolithic and microservices architecture.
+## Q25. Differentiate between monolithic and microservices architecture.
 
-  -----------------------------------------------------------------------
-  Monolithic Architecture             Microservices Architecture
-  ----------------------------------- -----------------------------------
-  The whole application works as one  The application is divided into
-  unit.                               small services.
-
-  Usually the whole application is    Each service can be scaled
-  scaled together.                    separately.
-
-  Parts are closely connected in one  Services communicate using APIs or
-  application.                        messages.
-
-  A change may require deploying the  Often only the changed service
-  whole application.                  needs deployment.
-  -----------------------------------------------------------------------
+| Basis | Monolithic Architecture | Microservices Architecture |
+|---|---|---|
+| Structure | The whole application is built as one unit. | The application is divided into small independent services. |
+| Connection | All parts are closely connected. | Services communicate using APIs or messages. |
+| Deployment | Usually, the whole application is deployed together. | Each service can be deployed separately. |
+| Scaling | Usually, the whole application is scaled together. | Each service can be scaled separately. |
+| Example | One application handles users, products, orders and payments. | Separate services handle users, products, orders and payments. |
 
 ## Q26. Differentiate between a super key and a candidate key.
 
--   **Super key:** One or more columns that uniquely identify a row. It
-    may contain extra columns.
--   **Candidate key:** A super key with no extra columns. It is the
-    smallest possible unique key.
+| Basis | Super Key | Candidate Key |
+|---|---|---|
+| Meaning | One or more attributes that uniquely identify a row. | A minimal super key that uniquely identifies a row. |
+| Extra attributes | May contain extra, unnecessary attributes. | Does not contain unnecessary attributes. |
+| Minimality | Need not be minimal. | Must be minimal. |
+| Number | A table can have many super keys. | A table can have one or more candidate keys. |
+| Example | `{student_id, name}` | `{student_id}` (if `student_id` is unique) |
 
-**Example:** If `student_id` is unique: - `{student_id}` is a candidate
-key. - `{student_id, name}` is a super key.
+**Remember:** Every candidate key is a super key, but every super key is not a candidate key.
 
 ## Q27. Differentiate between a primary key and a foreign key.
 
-  -----------------------------------------------------------------------
-  Primary Key                         Foreign Key
-  ----------------------------------- -----------------------------------
-  Uniquely identifies each row in a   Connects one table to another
-  table.                              table.
+| Basis | Primary Key | Foreign Key |
+|---|---|---|
+| Purpose | Uniquely identifies each row in a table. | Connects one table with another table. |
+| Duplicate values | Cannot contain duplicate values. | Can contain duplicate values. |
+| NULL values | Cannot contain `NULL`. | Can contain `NULL` unless a `NOT NULL` rule is applied. |
+| Number in a table | A table has one primary-key constraint (which may contain multiple columns). | A table can have multiple foreign-key constraints. |
+| Main role | Maintains entity integrity. | Maintains referential integrity. |
 
-  Must be unique and cannot be NULL.  Can have duplicate values; NULL is
-                                      allowed if not restricted.
-
-  A table has one primary-key         A table can have multiple
-  constraint.                         foreign-key constraints.
-
-  Maintains entity integrity.         Maintains referential integrity.
-  -----------------------------------------------------------------------
+**Example:** `Department.dept_id` is a primary key. `Employee.dept_id` can be a foreign key referring to it.
 
 **Example:** `Department.dept_id` is a primary key. `Employee.dept_id`
 can be a foreign key referring to it.
@@ -329,9 +304,13 @@ can be a foreign key referring to it.
 **BCNF condition:** A table is in BCNF when the left side of every
 non-trivial functional dependency is a super key.
 
-**Difference:** 1. 3NF is less strict than BCNF. 2. BCNF does not allow
-a non-super-key determinant. 3. BCNF is stricter and can remove some
-problems that may remain in 3NF.
+| Basis | 3NF | BCNF |
+|---|---|---|
+| Rule | For every non-trivial FD, the determinant is a super key OR the dependent attribute is prime. | For every non-trivial FD, the determinant must be a super key. |
+| Strictness | Less strict. | Stricter than 3NF. |
+| Redundancy | Some redundancy may remain. | Removes more redundancy caused by functional dependencies. |
+
+**Remember:** Every BCNF table is in 3NF, but every 3NF table is not necessarily in BCNF.
 
 ## Q34. List the steps of query processing.
 
@@ -369,17 +348,14 @@ deadlock, cancels one transaction and releases its locks.
 
 ## Q40. Differentiate between a shared lock and an exclusive lock.
 
-  -----------------------------------------------------------------------
-  Shared Lock (S)                     Exclusive Lock (X)
-  ----------------------------------- -----------------------------------
-  Used when reading data.             Used when changing data.
+| Basis | Shared Lock (S) | Exclusive Lock (X) |
+|---|---|---|
+| Purpose | Used when a transaction reads data. | Used when a transaction changes data. |
+| Number of transactions | Multiple transactions can hold shared locks on the same data. | Only one transaction can hold an exclusive lock on the same data. |
+| Other shared locks | Allows other transactions to take shared locks. | Does not allow other transactions to take shared locks. |
+| Other exclusive locks | Does not allow another transaction to take an exclusive lock. | Does not allow another transaction to take an exclusive lock. |
+| Example | Two users read the same bank balance. | One transaction updates a bank balance. |
 
-  Many transactions can hold shared   Only one transaction can hold an
-  locks on the same data.             exclusive lock on the same data.
-
-  Prevents another transaction from   Prevents other transactions from
-  taking an exclusive lock.           taking shared or exclusive locks.
-  -----------------------------------------------------------------------
 
 **Example:** Two users can read the same bank balance. To update it, a
 transaction needs an exclusive lock.
